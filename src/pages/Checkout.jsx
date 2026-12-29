@@ -1,5 +1,6 @@
 // src/pages/CheckoutPage.jsx
 import React, { useState, useEffect } from "react";
+import { resolveProductImage, handleImageError } from "../utils/productImage";
 import { useLocation, useNavigate } from "react-router-dom";
 import {
   FaUser,
@@ -238,8 +239,9 @@ const CheckoutPage = () => {
                 >
                   <div className="flex items-center gap-4">
                     <img
-                      src={item.image}
+                      src={resolveProductImage(item)}
                       alt={item.name}
+                      onError={handleImageError(item)}
                       className="w-20 h-20 object-cover rounded-2xl shadow-md"
                     />
                     <div className="flex flex-col">

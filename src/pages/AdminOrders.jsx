@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from "react";
+import { resolveProductImage, handleImageError } from "../utils/productImage";
 import {
   Search,
   Bell,
@@ -375,7 +376,7 @@ export default function AdminOrders() {
                 <div className="pt-3 transition-all">
                   {order.items.map((item, i) => (
                     <div key={i} className="flex items-center gap-3 mb-3">
-                      <img src={item.image} alt={item.name} className="w-12 h-12 rounded-md object-cover border border-light-inputBorder dark:border-dark-inputBorder"/>
+                      <img src={resolveProductImage(item)} alt={item.name} onError={handleImageError(item)} className="w-12 h-12 rounded-md object-cover border border-light-inputBorder dark:border-dark-inputBorder"/>
                       <div className="flex-1">
                         <div className="flex justify-between items-center">
                           <p className="text-sm font-medium">{item.name}</p>

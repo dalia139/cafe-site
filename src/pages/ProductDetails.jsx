@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { resolveProductImage, handleImageError } from "../utils/productImage";
 import { useParams, useNavigate } from "react-router-dom";
 import { ArrowLeft, Clock } from "lucide-react";
 import { doc, getDoc } from "firebase/firestore";
@@ -100,8 +101,9 @@ const stockStatus = useSelector((state) => state.orderFlow.stockStatus);
       </button>
 
       <img
-        src={product.image}
+        src={resolveProductImage(product)}
         alt={product.name}
+        onError={handleImageError(product)}
         className={`w-48 h-48 rounded-full object-cover border ${borderColor} mb-6`}
       />
       <h2

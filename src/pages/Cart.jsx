@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { resolveProductImage, handleImageError } from "../utils/productImage";
 import { useDispatch, useSelector } from "react-redux";
 import {
   fetchCart,
@@ -96,8 +97,9 @@ const CartPage = () => {
                 className={`flex gap-6 rounded-2xl p-5 shadow-xl transition hover:shadow-2xl ${bgCard}`}
               >
                 <img
-                  src={item.image}
+                  src={resolveProductImage(item)}
                   alt={item.name}
+                  onError={handleImageError(item)}
                   className="w-28 h-28 object-cover rounded-xl"
                 />
 

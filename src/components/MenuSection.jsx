@@ -1,4 +1,5 @@
 import React from 'react';
+import { resolveProductImage } from "../utils/productImage";
 import { useTheme } from '../context/ThemeContext';
 import ProductCard from './ProductCard';
 import { useNavigate } from 'react-router-dom';
@@ -22,7 +23,7 @@ const Menu = () => {
           key={index}
           name={t(item.name)}
           price={item.price}
-          image={item.image}
+          image={resolveProductImage(item)}
           onClick={() => navigate(`/product/${index}`)}
         />
       ))}

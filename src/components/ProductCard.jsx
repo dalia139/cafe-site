@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { resolveProductImage, handleImageError } from "../utils/productImage";
 import { useNavigate } from "react-router-dom";
 import { Heart, ShoppingCart, ArrowRight } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
@@ -114,8 +115,9 @@ const ProductCard = ({ product, adminView = false }) => {
       {/* IMAGE */}
       <div className="w-full h-48 overflow-hidden rounded-xl mb-3">
         <img
-          src={product.image}
+          src={resolveProductImage(product)}
           alt={product.name}
+          onError={handleImageError(product)}
           className="w-full h-full object-cover"
         />
       </div>
