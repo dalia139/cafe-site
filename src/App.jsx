@@ -31,6 +31,7 @@ import TestAnalytics from "./pages/TestAnalytics";
 
 // Components
 import Navbar from "./components/Navbar";
+import ErrorBoundary from "./components/ErrorBoundary";
 import Footer from "./components/Footer";
 
 // Dashboard main page (Admin)
@@ -200,7 +201,9 @@ export default function App() {
     <Provider store={store}>
       {/* basename keeps every route under the GitHub Pages subpath (/cafe-site) */}
       <Router basename={process.env.PUBLIC_URL}>
-        <AppContent />
+        <ErrorBoundary name="app">
+          <AppContent />
+        </ErrorBoundary>
       </Router>
     </Provider>
   );

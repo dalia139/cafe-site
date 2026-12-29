@@ -8,7 +8,8 @@ import MenuSection from "../components/MenuSection";
 import CustomerReview from "../components/CustomeReviews";
 import ContactUs from "../components/ContactUs";
 import OurBlogs from "../components/OurBlogs";
-import SmartRecommendations from "../components/SmartRecommendations"; 
+import SmartRecommendations from "../components/SmartRecommendations";
+import ErrorBoundary from "../components/ErrorBoundary"; 
 
 const Home = () => {
   const { theme } = useTheme();
@@ -40,7 +41,9 @@ const Home = () => {
           transition={{ duration: 0.6, delay: index * 0.2 }}
           className="flex flex-col"
         >
-          <Component theme={theme} t={t} />
+          <ErrorBoundary name={Component.displayName || Component.name}>
+            <Component theme={theme} t={t} />
+          </ErrorBoundary>
         </motion.div>
       ))}
     </div>
