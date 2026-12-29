@@ -58,5 +58,6 @@
     "react-scripts": {
       "typescript": "4.9.5"
     }
-  }
+  },
+  "homepage": "https://dalia139.github.io/cafe-site"
 }
