@@ -3,11 +3,25 @@ import { GoogleGenerativeAIEmbeddings } from "@langchain/google-genai";
 import { collection, getDocs, doc, setDoc, getDoc } from "firebase/firestore";
 import { db } from "../../../firebase/firebaseConfig";
 
-// إعداد embeddings
-const embeddings = new GoogleGenerativeAIEmbeddings({
-  apiKey: process.env.REACT_APP_GEMINI_KEY,
-  model: "text-embedding-004",
-});
+// إعداد embeddings — lazily, so a build without REACT_APP_GEMINI_KEY still loads.
+// The constructor throws when the key is missing, and this module is imported
+// eagerly by App.jsx, which used to blank the whole page.
+let embeddingsInstance = null;
+const getEmbeddings = () => {
+  if (!embeddingsInstance) {
+    const apiKey = process.env.REACT_APP_GEMINI_KEY;
+    if (!apiKey) {
+      throw new Error(
+        "AI assistant is not configured on this deployment (REACT_APP_GEMINI_KEY is missing)."
+      );
+    }
+    embeddingsInstance = new GoogleGenerativeAIEmbeddings({
+      apiKey,
+      model: "text-embedding-004",
+    });
+  }
+  return embeddingsInstance;
+};
 
 // دالة لحساب التشابه بين متجهين
 function cosineSimilarity(a, b) {
@@ -138,7 +152,7 @@ export async function initRAG() {
     // جربنا نحصل الـ embedding من Firestore أولاً
     let vec = await getEmbeddingFromFirestore(d.id);
     if (!vec) {
-      const [generatedVec] = await embeddings.embedDocuments([text]);
+      const [generatedVec] = await getEmbeddings().embedDocuments([text]);
       vec = generatedVec;
       await saveEmbeddingToFirestore(d.id, vec); // خزنه
     }
@@ -184,7 +198,7 @@ export async function askAI(query) {
   }
 
   // fallback RAG
-  const queryVector = await embeddings.embedQuery(query);
+  const queryVector = await getEmbeddings().embedQuery(query);
   const ranked = cachedDocs
     .map((doc, i) => ({ doc, score: cosineSimilarity(cachedVectors[i], queryVector) }))
     .sort((a, b) => b.score - a.score)
