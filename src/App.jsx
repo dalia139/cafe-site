@@ -198,7 +198,8 @@ function AppContent() {
 export default function App() {
   return (
     <Provider store={store}>
-      <Router>
+      {/* basename keeps every route under the GitHub Pages subpath (/cafe-site) */}
+      <Router basename={process.env.PUBLIC_URL}>
         <AppContent />
       </Router>
     </Provider>
