@@ -1,0 +1,14 @@
+{
+  "files": {
+    "main.css": "/cafe-site/static/css/main.24cad9ca.css",
+    "main.js": "/cafe-site/static/js/main.69ae95d5.js",
+    "static/media/hero.png": "/cafe-site/static/media/hero.18669a6b6fb155b68f00.png",
+    "static/media/im.png": "/cafe-site/static/media/im.18669a6b6fb155b68f00.png",
+    "static/media/coffee_logo.png": "/cafe-site/static/media/coffee_logo.5cd194702c5700791289.png",
+    "index.html": "/cafe-site/index.html"
+  },
+  "entrypoints": [
+    "static/css/main.24cad9ca.css",
+    "static/js/main.69ae95d5.js"
+  ]
+}
