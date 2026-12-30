@@ -3,7 +3,6 @@ import {
   createUserWithEmailAndPassword, 
   signInWithEmailAndPassword, 
   signOut,
-  sendEmailVerification,
   GoogleAuthProvider,
   signInWithPopup,
   sendPasswordResetEmail
@@ -14,8 +13,6 @@ import { doc, setDoc, getDoc } from "firebase/firestore";
 export const registerUser = async (email, password, name) => {
   const userCredential = await createUserWithEmailAndPassword(auth, email, password);
   const user = userCredential.user;
-
-  await sendEmailVerification(user);
 
   await setDoc(doc(db, "users", user.uid), {
     name,
@@ -28,16 +25,10 @@ export const registerUser = async (email, password, name) => {
   return user;
 };
 
-// LOGIN USER + VERIFY EMAIL
+// LOGIN USER
 export const loginUser = async (email, password) => {
   const userCredential = await signInWithEmailAndPassword(auth, email, password);
   const user = userCredential.user;
-
-  if (!user.emailVerified) {
-    const error = new Error("Please verify your email before logging in.");
-    error.user = user;
-    throw error;
-  }
 
   const userDoc = await getDoc(doc(db, "users", user.uid));
   if (userDoc.exists()) {
@@ -71,13 +62,6 @@ export const loginWithGoogle = async () => {
 // LOGOUT
 export const logoutUser = async () => {
   await signOut(auth);
-};
-
-// RESEND VERIFICATION EMAIL
-export const resendVerificationEmail = async (user) => {
-  if (user && !user.emailVerified) {
-    await sendEmailVerification(user);
-  }
 };
 
 // RESET PASSWORD

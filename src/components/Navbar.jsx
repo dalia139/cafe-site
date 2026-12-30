@@ -50,6 +50,7 @@ export default function Navbar() {
   }, []);
 
   const isVerifiedUser = user && user.emailVerified;
+  const isSignedInUser = Boolean(user);
 
   const handleLogout = async () => {
     await logoutUser();
@@ -75,6 +76,31 @@ export default function Navbar() {
         </span>
       )}
     </button>
+  );
+
+  const renderCartFavoriteIcons = () => (
+    <>
+      {isSignedInUser && (
+        <IconButton
+          Icon={Heart}
+          count={favoritesCount}
+          onClick={() => {
+            setOpen(false);
+            navigate("/favorites");
+          }}
+        />
+      )}
+      {isSignedInUser && (
+        <IconButton
+          Icon={ShoppingCart}
+          count={cartCount}
+          onClick={() => {
+            setOpen(false);
+            navigate("/cart");
+          }}
+        />
+      )}
+    </>
   );
 
   const toggleLanguage = () => {
@@ -164,8 +190,7 @@ export default function Navbar() {
 
   const renderIcons = () => (
     <div className="flex items-center gap-4">
-      {isVerifiedUser && <IconButton Icon={Heart} count={favoritesCount} onClick={() => navigate("/favorites")} />}
-      {isVerifiedUser && <IconButton Icon={ShoppingCart} count={cartCount} onClick={() => navigate("/cart")} />}
+      {renderCartFavoriteIcons()}
       {isVerifiedUser && (
         <div className="relative">
           <IconButton
@@ -242,6 +267,11 @@ export default function Navbar() {
         <div className={`md:hidden transition-colors duration-300 ${theme === "dark" ? "bg-dark-background text-white" : "bg-white text-black"}`}>
           <div className="flex flex-col gap-2 py-2 px-4">
             {renderLinks()}
+            {isSignedInUser && (
+              <div className="flex items-center gap-4 mt-2">
+                {renderCartFavoriteIcons()}
+              </div>
+            )}
             <div className="flex items-center gap-2 mt-2">
               <ThemeToggle />
               <button

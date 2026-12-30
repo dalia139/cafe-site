@@ -3,7 +3,6 @@ import { useNavigate } from "react-router-dom";
 import {
   loginUser,
   loginWithGoogle,
-  resendVerificationEmail,
   registerUser
 } from "../../firebase/auth";
 import {
@@ -78,10 +77,7 @@ export default function AuthPage() {
       const firebaseUser = await loginUser(formData.email, formData.password);
       await handleLoginRedirect(firebaseUser);
     } catch (err) {
-      if (err.message.includes("verify your email")) {
-        setInfoMsg(t("verifyEmailMsg"));
-        try { await resendVerificationEmail(err.user || null); } catch {}
-      } else setSubmitError(err.message);
+      setSubmitError(err.message);
     }
   };
 
@@ -97,9 +93,8 @@ export default function AuthPage() {
       return setErrors({ name: nameError, email: emailError, password: passwordError, confirmPassword: confirmError });
 
     try {
-      await registerUser(formData.email, formData.password, formData.name);
-      setSuccessMsg(t("registrationSuccess"));
-      setFormData({ name: "", email: "", password: "", confirmPassword: "" });
+      const firebaseUser = await registerUser(formData.email, formData.password, formData.name);
+      await handleLoginRedirect(firebaseUser);
     } catch (err) {
       setSubmitError(err.message);
     }
