@@ -134,8 +134,8 @@ export default function AuthPage() {
       <Navbar />
 
       {/* ===== Form Wrapper ===== */}
-      <div className="flex justify-end items-start min-h-screen pt-24">
-        <div className="w-full max-w-md p-6 rounded-3xl shadow-2xl bg-white mr-[180px]">
+      <div className="flex justify-center md:justify-end items-start min-h-screen pt-24 px-4 md:px-0">
+        <div className="w-full max-w-md p-6 rounded-3xl shadow-2xl bg-white md:mr-[180px]">
 
           {/* Image */}
           <div className="flex justify-center mb-4">
