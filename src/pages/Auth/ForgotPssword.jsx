@@ -45,7 +45,7 @@ export default function ForgotPassword() {
 
         <p
           className="text-center mt-4 text-sm text-blue-600 cursor-pointer"
-          onClick={() => navigate("/login")}
+          onClick={() => navigate("/auth")}
         >
           Back to Login
         </p>

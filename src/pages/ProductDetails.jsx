@@ -69,7 +69,7 @@ const stockStatus = useSelector((state) => state.orderFlow.stockStatus);
 
   const handleAddToCart = () => {
     if (!auth.currentUser) {
-      navigate("/login");
+      navigate("/auth");
       return;
     }
 

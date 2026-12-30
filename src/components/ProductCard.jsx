@@ -45,13 +45,13 @@ const ProductCard = ({ product, adminView = false }) => {
 
   const handleToggleFavorite = (e) => {
     e.stopPropagation();
-    if (!auth.currentUser) return navigate("/login");
+    if (!auth.currentUser) return navigate("/auth");
     dispatch(toggleFavorite({ ...product, productId }));
   };
 
   const handleToggleCart = (e) => {
     e.stopPropagation();
-    if (!auth.currentUser) return navigate("/login");
+    if (!auth.currentUser) return navigate("/auth");
     if (initialStock <= 0) return;
 
     const finalQty = quantity > initialStock ? initialStock : quantity;
