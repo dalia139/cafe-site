@@ -17,9 +17,9 @@ const CustomerReview = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {[1,2,3].map((item) => (
             <div key={item} className={`p-6 rounded-lg shadow-lg transition-colors duration-300 ${theme === "dark" ? "bg-dark-surface text-light-surface" : "bg-dark-text text-light-heading"}`}>
-              {reviewTexts.map((review, index) => (
-                <p key={index} className={index < reviewTexts.length - 1 ? "mb-4" : ""}>{review}</p>
-              ))}
+              <p className="mb-4">{reviewTexts[item - 1]}</p>
+              <p className="mb-4">{reviewTexts[item - 1]}</p>
+              <p>{reviewTexts[item - 1]}</p>
             </div>
           ))}
         </div>
